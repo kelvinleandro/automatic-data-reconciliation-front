@@ -1,12 +1,17 @@
-export default function DashboardPlaceholderPage() {
+import { Suspense } from "react";
+import { ReconciliationReportView } from "@/features/reports/components/reconciliation-report-view";
+
+export default function DashboardPage() {
   return (
-    <div className="space-y-2">
-      <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-        Dashboard
-      </h1>
-      <p className="text-sm text-muted-foreground">
-        Executive reconciliation overview will be populated in Phase 7.
-      </p>
-    </div>
+    <Suspense
+      fallback={
+        <div className="h-48 rounded-lg border border-border bg-card animate-pulse" />
+      }
+    >
+      <ReconciliationReportView
+        title="Dashboard"
+        subtitle="Executive reconciliation overview with per-currency KPIs and divergence breakdown."
+      />
+    </Suspense>
   );
 }
