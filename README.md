@@ -4,6 +4,8 @@ Web frontend for an internal, single-tenant **Automatic Financial Data Reconcili
 
 > **Backend Repository:** [automatic-data-reconciliation-back](https://github.com/kelvinleandro/automatic-data-reconciliation-back)
 
+![Preview](preview.png)
+
 ---
 
 ## Core Capabilities
