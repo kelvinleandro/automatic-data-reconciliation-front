@@ -97,25 +97,31 @@ export function Sidebar({ role }: SidebarProps) {
         collapsed ? "w-16" : "w-60",
       )}
     >
-      <div className="h-14 flex items-center justify-between px-3 border-b border-sidebar-border">
-        <Link
-          href="/dashboard"
-          className="flex items-center gap-2.5 overflow-hidden"
-        >
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-            <ArrowLeftRight className="size-4" aria-hidden="true" />
-          </div>
-          {!collapsed && (
+      <div
+        className={cn(
+          "h-14 flex items-center border-b border-sidebar-border",
+          collapsed ? "justify-center px-2" : "justify-between px-3",
+        )}
+      >
+        {!collapsed && (
+          <Link
+            href="/dashboard"
+            className="flex items-center gap-2.5 overflow-hidden"
+          >
+            <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
+              <ArrowLeftRight className="size-4" aria-hidden="true" />
+            </div>
             <span className="text-sm font-semibold tracking-tight text-white truncate">
               ReconcileOS
             </span>
-          )}
-        </Link>
+          </Link>
+        )}
         <button
           type="button"
           onClick={() => setCollapsed((prev) => !prev)}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="flex size-7 items-center justify-center rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-white transition-colors"
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          className="flex size-8 shrink-0 items-center justify-center rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-white transition-colors"
         >
           {collapsed ? (
             <PanelLeftOpen className="size-4" />
